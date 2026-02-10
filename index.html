@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Promise Day 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(120deg,#fcfbf9,#f1ebe3);
+  font-family:'Inter',sans-serif;
+  color:#2f2b26;
+}
+
+/* layout */
+.screen{
+  display:none;
+  min-height:100vh;
+  padding:100px 24px;
+  text-align:center;
+  animation:fadeSoft 1.2s ease;
+}
+.screen.active{display:block}
+
+@keyframes fadeSoft{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* card */
+.card{
+  max-width:440px;
+  margin:0 auto;
+  padding:70px 36px;
+  background:#ffffff;
+  border-radius:30px;
+  box-shadow:0 40px 80px rgba(0,0,0,.06);
+  border:1px solid rgba(0,0,0,.04);
+}
+
+/* text */
+.kicker{
+  font-size:12px;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  opacity:.55;
+  margin-bottom:18px;
+}
+h1{
+  font-family:'Libre Baskerville',serif;
+  font-size:38px;
+  margin-bottom:24px;
+}
+.hand{
+  font-family:'Parisienne',cursive;
+  font-size:32px;
+  margin-bottom:18px;
+  color:#a38d5d;
+}
+p{
+  font-size:16px;
+  line-height:2;
+  opacity:.9;
+}
+
+/* divider */
+.divider{
+  width:70px;
+  height:1px;
+  background:#c7b38c;
+  margin:30px auto;
+}
+
+/* button */
+.btn{
+  margin-top:46px;
+  padding:14px 46px;
+  border-radius:30px;
+  border:1px solid #c7b38c;
+  background:transparent;
+  color:#2f2b26;
+  font-size:14px;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.4s;
+}
+.btn:hover{
+  background:#c7b38c;
+  color:#fff;
+}
+
+/* promise options */
+.promises{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  margin-top:36px;
+}
+.promise{
+  padding:22px 24px;
+  border-radius:20px;
+  border:1px solid rgba(0,0,0,.08);
+  cursor:pointer;
+  transition:.35s;
+}
+.promise:hover{
+  transform:translateY(-4px);
+  box-shadow:0 18px 40px rgba(0,0,0,.1);
+}
+
+/* final */
+.signature{
+  margin-top:36px;
+  font-family:'Parisienne',cursive;
+  font-size:28px;
+  color:#a38d5d;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="p1">
+  <div class="card">
+    <div class="kicker">Promise Day</div>
+
+    <div class="hand">Not a gift.</div>
+    <h1>A Promise.</h1>
+
+    <p>
+      Darling,<br>
+      aaj roses ya chocolates nahi.<br>
+      Aaj sirf ek baat —
+      <br><strong>I choose you.</strong>
+    </p>
+
+    <div class="divider"></div>
+
+    <p>
+      Har din perfect nahi hota,<br>
+      par commitment real hoti hai.
+    </p>
+
+    <button class="btn" onclick="next(1)">Continue</button>
+  </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="p2">
+  <div class="card">
+    <div class="kicker">Choose What Matters</div>
+    <h1>My Promise To You</h1>
+
+    <div class="promises">
+      <div class="promise" onclick="select(1)">
+        I promise to stay — even when it’s uncomfortable.
+      </div>
+      <div class="promise" onclick="select(2)">
+        I promise respect — not just love.
+      </div>
+      <div class="promise" onclick="select(3)">
+        I promise effort — not excuses.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="p3">
+  <div class="card">
+    <h1 id="ptitle">A Promise</h1>
+    <p id="ptext"></p>
+
+    <button class="btn" onclick="next(3)">Final Words</button>
+  </div>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="p4">
+  <div class="card">
+    <div class="hand">Always.</div>
+
+    <p>
+      Ye promise kisi special din ke liye nahi hai.<br><br>
+
+      Ye un dinon ke liye hai<br>
+      jab cheezein simple nahi hoti,<br>
+      par saath chhodna option nahi hota.<br><br>
+
+      Tumhari side rehna —<br>
+      that’s my choice.
+    </p>
+
+    <div class="signature">
+      — Yours, intentionally
+    </div>
+  </div>
+</div>
+
+<script>
+function next(n){
+  document.getElementById("p"+n).classList.remove("active");
+  document.getElementById("p"+(n+1)).classList.add("active");
+}
+
+function select(i){
+  document.getElementById("p2").classList.remove("active");
+  document.getElementById("p3").classList.add("active");
+
+  const t=document.getElementById("ptitle");
+  const p=document.getElementById("ptext");
+
+  if(i===1){
+    t.innerText="I Promise To Stay";
+    p.innerHTML=`
+      Jab baatein mushkil ho jaayein,<br>
+      jab silence loud lagne lage,<br><br>
+      tab bhi main rahunga.<br>
+      Not because it’s easy,<br>
+      but because it’s you.`;
+  }
+  if(i===2){
+    t.innerText="I Promise Respect";
+    p.innerHTML=`
+      Tumhare emotions,<br>
+      tumhari space,<br>
+      aur tumhari individuality ke liye.<br><br>
+      Love without respect is incomplete.`;
+  }
+  if(i===3){
+    t.innerText="I Promise Effort";
+    p.innerHTML=`
+      Roz perfect nahi,<br>
+      par consistent zaroor.<br><br>
+      Main excuses nahi,<br>
+      effort dunga — hamesha.`;
+  }
+}
+</script>
+
+</body>
+</html>
